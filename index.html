@@ -7,22 +7,27 @@
 <meta name="theme-color" content="#142b45">
 <title>Mstchrk | مستشارك</title>
 <style>
-:root{--navy:#142b45;--blue:#2468a5;--gold:#c69b45;--bg:#f0f2f5;--line:#dce3ea;--green:#16804a;--red:#b42318}
+:root{
+ --navy:#142b45;--blue:#2468a5;--gold:#c69b45;
+ --bg:#f0f2f5;--white:#fff;--line:#dce3ea;
+ --green:#16804a;--red:#b42318;--muted:#718096;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#263445;font-family:Tahoma,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
-button{border:0;padding:11px 16px;border-radius:8px;background:var(--blue);color:white;cursor:pointer}
-button:hover{opacity:.88}
-input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:white}
-textarea{min-height:110px}
+button{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:white;color:#263445}
+textarea{min-height:110px;resize:vertical}
 header{background:var(--navy);color:white;padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:44px;height:44px;border:2px solid var(--gold);color:var(--gold);border-radius:12px;display:grid;place-items:center;font-size:24px;font-weight:bold}
-.logo h1{font-size:21px;margin:0}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{width:45px;height:45px;border:2px solid var(--gold);color:var(--gold);border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:bold}
+.logo h1{font-size:20px;margin:0 0 4px}
 .logo small{color:#cbd7e4}
 nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{background:#29445f;padding:9px 12px;font-size:13px}
-main{max-width:1200px;margin:22px auto;padding:0 14px}
+nav button{background:#29445f;font-size:12px;padding:9px 11px}
+main{max-width:1180px;margin:22px auto;padding:0 14px;min-height:65vh}
 .page{display:none}.page.active{display:block}
 .hero{background:linear-gradient(120deg,#142b45,#28649a);color:white;padding:35px;border-radius:15px;margin-bottom:18px}
 .hero p{line-height:2;color:#e4edf5}
@@ -30,20 +35,27 @@ main{max-width:1200px;margin:22px auto;padding:0 14px}
 .card h3{color:var(--navy);margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .field{margin:12px 0}.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.secondary{background:#e7edf4;color:var(--navy)}
-.gold{background:var(--gold);color:var(--navy)}
+.secondary{background:#e7edf4;color:var(--navy)}.gold{background:var(--gold);color:var(--navy)}
 .green{background:var(--green)}.danger{background:var(--red)}
 .notice{background:#fff7e6;border:1px solid #f1d79e;color:#684c12;padding:12px;border-radius:9px;line-height:1.8;margin:12px 0}
-.muted{color:#718096;font-size:13px}
-.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;background:#e7edf4;color:var(--navy);font-size:12px}
 .avatar{width:65px;height:65px;border-radius:50%;object-fit:cover;background:#e8edf2}
 .post-image{max-width:100%;max-height:400px;object-fit:contain;border-radius:10px}
-footer{text-align:center;padding:25px;color:#718096;font-size:13px}
-footer button{font-size:12px;background:transparent;color:#718096;text-decoration:underline}
+.hidden{display:none!important}
 hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-@media(max-width:600px){header{padding:12px}.hero{padding:22px}.hero h2{font-size:22px}nav button{font-size:11px;padding:8px}}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+footer button{background:transparent;color:var(--muted);text-decoration:underline}
+.empty{padding:15px;color:var(--muted);text-align:center}
+.stat{font-size:25px;color:var(--blue);font-weight:bold}
+label.check{display:flex;align-items:center;gap:8px;font-weight:normal}
+label.check input{width:auto}
+@media(max-width:600px){
+ header{padding:12px}.hero{padding:22px}.hero h2{font-size:22px}
+ nav button{font-size:11px;padding:8px}
+}
 </style>
 </head>
 <body>
@@ -65,7 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 <section id="home" class="page active">
  <div class="hero">
   <h2>مرحباً بك في منصة مستشارك</h2>
-  <p>منصة تجمع المحامين والعملاء والباحثين والمتدربين والوسطاء العقاريين في بيئة رقمية للخدمات والتواصل القانوني.</p>
+  <p>منصة رقمية تجمع المحامين والعملاء والباحثين القانونيين والمتدربين والوسطاء العقاريين، وتوفر بيئة للتواصل وتبادل المعرفة والخدمات القانونية.</p>
   <div class="actions">
    <button class="gold" onclick="go('register')">إنشاء حساب جديد</button>
    <button class="secondary" onclick="go('login')">تسجيل الدخول</button>
@@ -73,17 +85,17 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
  </div>
  <div class="grid">
   <div class="card"><h3>⚖️ المحامون</h3><p>ملفات مهنية ومنشورات قانونية ومفكرة للمواعيد.</p></div>
-  <div class="card"><h3>👤 العملاء</h3><p>التعرف على المحامين والتفاعل مع المحتوى.</p></div>
-  <div class="card"><h3>🏢 الوسطاء العقاريون</h3><p>ملفات شخصية ونشر المعلومات العقارية.</p></div>
-  <div class="card"><h3>📚 الباحثون والمتدربون</h3><p>مساحة لتبادل المعرفة والمعلومات القانونية.</p></div>
+  <div class="card"><h3>👤 العملاء</h3><p>التواصل مع أعضاء المنصة واستعراض المحتوى.</p></div>
+  <div class="card"><h3>🏢 الوسطاء العقاريون</h3><p>ملفات شخصية ومعلومات عقارية.</p></div>
+  <div class="card"><h3>📚 الباحثون والمتدربون</h3><p>مساحة لتبادل المعرفة القانونية.</p></div>
  </div>
- <div class="card"><h3>آخر المنشورات</h3><div id="publicPosts"></div></div>
+ <div class="card"><h3>أحدث المنشورات</h3><div id="publicPosts"></div></div>
 </section>
 
 <section id="register" class="page">
  <div class="card">
   <h3>إنشاء حساب جديد</h3>
-  <div class="notice">الحسابات الجديدة تبقى قيد المراجعة ولا تعمل إلا بعد موافقة المدير.</div>
+  <div class="notice">تخضع الحسابات الجديدة لمراجعة الإدارة، ولا يتم تفعيلها إلا بعد الموافقة.</div>
   <form id="registerForm">
    <div class="row">
     <div class="field"><label>نوع الحساب</label>
@@ -93,10 +105,10 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
       <option value="trainee">متدرب</option><option value="judge">قاضٍ</option>
      </select>
     </div>
-    <div class="field"><label>الاسم الكامل</label><input id="rName" required></div>
+    <div class="field"><label>الاسم الكامل</label><input id="rName" required maxlength="100"></div>
    </div>
    <div class="row">
-    <div class="field"><label>رقم البطاقة الشخصية</label><input id="rNational"></div>
+    <div class="field"><label>رقم البطاقة الشخصية</label><input id="rNational" required></div>
     <div class="field"><label>رقم بطاقة مزاولة المهنة</label><input id="rLicense"></div>
    </div>
    <div class="row">
@@ -115,13 +127,13 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
    <div class="field"><label>الصورة الشخصية</label><input id="rPhoto" type="file" accept="image/*"></div>
    <details class="notice">
     <summary>وثيقة قبول الاشتراك وشروط الاستخدام</summary>
-    <p>أقر بصحة البيانات المقدمة، وأتعهد باستخدام المنصة استخداماً مشروعاً، واحترام خصوصية المستخدمين وحقوقهم، وعدم انتحال صفة مهنية أو نشر معلومات مضللة أو مخالفة.</p>
-    <p>أوافق على مراجعة الإدارة لطلب التسجيل، وأعلم أن الحساب لن يتم تفعيله إلا بعد موافقة المدير.</p>
+    <p>أقر بصحة البيانات المقدمة، وأتعهد باستخدام المنصة استخداماً مشروعاً واحترام خصوصية المستخدمين وحقوقهم وعدم انتحال صفة مهنية أو نشر معلومات مضللة أو مخالفة.</p>
+    <p>أوافق على مراجعة الإدارة لطلب التسجيل، وأعلم أن الحساب لا يتم تفعيله إلا بعد موافقة المدير.</p>
    </details>
-   <label><input id="rAgree" type="checkbox" style="width:auto" required> أوافق على وثيقة الاشتراك.</label>
+   <label class="check"><input id="rAgree" type="checkbox" required> أوافق على وثيقة الاشتراك وشروط الاستخدام.</label>
    <div class="actions"><button type="submit">إرسال طلب التسجيل</button></div>
   </form>
-  <div id="registerMsg"></div>
+  <p id="registerMsg" role="status"></p>
  </div>
 </section>
 
@@ -131,491 +143,837 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
   <div class="field"><label>البريد الإلكتروني</label><input id="lEmail" type="email"></div>
   <div class="field"><label>كلمة المرور</label><input id="lPass" type="password"></div>
   <button onclick="login()">دخول</button>
-  <div id="loginMsg"></div>
+  <p id="loginMsg" role="status"></p>
  </div>
 </section>
 
 <section id="dashboard" class="page">
  <div class="card">
-  <h2>لوحة المستخدم</h2><p id="welcome"></p>
+  <h3>لوحة التحكم الشخصية</h3><div id="welcomeUser"></div>
   <div class="actions">
-   <button onclick="go('profile')">ملفي الشخصي</button>
-   <button onclick="go('feed')">المنشورات</button>
-   <button onclick="go('calendar')">المفكرة والمواعيد</button>
+   <button onclick="go('profile')">الملف الشخصي</button>
+   <button onclick="go('directory')">دليل الأعضاء</button>
+   <button onclick="go('friends')">الأصدقاء</button>
+   <button onclick="go('blocked')">قائمة الحظر</button>
+   <button onclick="go('posts')">المنشورات</button>
+   <button onclick="go('notes')">المفكرة</button>
    <button onclick="go('documents')">الأدوات القانونية</button>
    <button class="danger" onclick="logout()">تسجيل الخروج</button>
   </div>
  </div>
  <div class="grid">
-  <div class="card"><h3>المنشورات</h3><p>شارك المقالات والمعلومات.</p><button onclick="go('feed')">فتح</button></div>
-  <div class="card"><h3>المفكرة</h3><p>سجل مواعيدك وملاحظاتك.</p><button onclick="go('calendar')">فتح</button></div>
-  <div class="card"><h3>الأدوات القانونية</h3><p>تحرير المستندات وتصديرها.</p><button onclick="go('documents')">فتح</button></div>
+  <div class="card"><h3>الأصدقاء</h3><div class="stat" id="dashFriends">0</div></div>
+  <div class="card"><h3>طلبات الصداقة</h3><div class="stat" id="dashRequests">0</div></div>
+  <div class="card"><h3>منشوراتي</h3><div class="stat" id="dashPosts">0</div></div>
+  <div class="card"><h3>مواعيدي</h3><div class="stat" id="dashNotes">0</div></div>
  </div>
 </section>
 
 <section id="profile" class="page">
  <div class="card">
-  <h3>ملفي الشخصي</h3><div id="profileDetails"></div>
-  <div class="field"><label>نبذة شخصية أو مهنية</label><textarea id="bio"></textarea></div>
-  <div class="field"><label>تحديث الصورة الشخصية</label><input id="newPhoto" type="file" accept="image/*"></div>
-  <button onclick="saveProfile()">حفظ التعديلات</button>
-  <hr>
-  <h3>تغيير كلمة المرور</h3>
+  <h3>الملف الشخصي</h3><div id="profileContent"></div>
+  <hr><h3>تعديل البيانات</h3>
+  <div class="field"><label>الاسم الكامل</label><input id="editName"></div>
+  <div class="field"><label>رقم الهاتف</label><input id="editPhone"></div>
+  <div class="field"><label>المحافظة / المدينة</label><input id="editCity"></div>
+  <div class="field"><label>العنوان</label><input id="editAddress"></div>
+  <div class="field"><label>التوقيع</label><input id="editSignature"></div>
+  <div class="field"><label>الصورة الشخصية</label><input id="editPhoto" type="file" accept="image/*"></div>
+  <button onclick="updateProfile()">حفظ التعديلات</button>
+  <hr><h3>تغيير كلمة المرور</h3>
   <div class="field"><label>كلمة المرور الحالية</label><input id="oldPass" type="password"></div>
-  <div class="field"><label>كلمة المرور الجديدة</label><input id="newPass" type="password"></div>
+  <div class="field"><label>كلمة المرور الجديدة</label><input id="newPass" type="password" minlength="8"></div>
   <div class="field"><label>تأكيد كلمة المرور الجديدة</label><input id="confirmPass" type="password"></div>
-  <button onclick="changePassword()">تغيير كلمة المرور</button><p id="passMsg"></p>
+  <button onclick="changePassword()">تغيير كلمة المرور</button>
  </div>
 </section>
 
-<section id="feed" class="page">
+<section id="directory" class="page">
+ <div class="card">
+  <h3>دليل أعضاء المنصة</h3>
+  <p class="muted">استعرض الحسابات المعتمدة وأرسل طلبات الصداقة.</p>
+  <input id="directorySearch" placeholder="ابحث بالاسم أو المدينة أو نوع الحساب" oninput="renderDirectory()">
+  <div id="directoryList"></div>
+ </div>
+</section>
+
+<section id="friends" class="page">
+ <div class="card">
+  <h3>الأصدقاء وطلبات الصداقة</h3>
+  <h4>الطلبات الواردة</h4><div id="incomingRequests"></div>
+  <hr><h4>الطلبات المرسلة</h4><div id="outgoingRequests"></div>
+  <hr><h4>قائمة الأصدقاء</h4><div id="friendsList"></div>
+ </div>
+</section>
+
+<section id="blocked" class="page">
+ <div class="card">
+  <h3>قائمة الحظر</h3>
+  <p class="muted">يمكنك إلغاء حظر الحسابات التي حظرتها.</p>
+  <div id="blockedList"></div>
+ </div>
+</section>
+
+<section id="posts" class="page">
  <div class="card">
   <h3>إنشاء منشور</h3>
   <textarea id="postText" placeholder="اكتب منشورك هنا..."></textarea>
   <div class="field"><label>إرفاق صورة</label><input id="postPhoto" type="file" accept="image/*"></div>
-  <button onclick="createPost()">نشر</button>
+  <div class="actions"><button onclick="addPost()">نشر</button><button class="secondary" onclick="renderPosts()">تحديث</button></div>
  </div>
- <div class="card"><h3>المنشورات</h3><div id="posts"></div></div>
+ <div id="postsList"></div>
 </section>
 
-<section id="calendar" class="page">
+<section id="notes" class="page">
  <div class="card">
-  <h3>المفكرة الخاصة</h3>
-  <div class="field"><label>عنوان الملاحظة أو القضية</label><input id="noteTitle"></div>
-  <div class="field"><label>التفاصيل</label><textarea id="noteBody"></textarea></div>
-  <div class="field"><label>تاريخ الموعد</label><input id="noteDate" type="date"></div>
+  <h3>المفكرة والمواعيد</h3>
+  <div class="field"><label>عنوان الملاحظة</label><input id="noteTitle"></div>
+  <div class="field"><label>التاريخ</label><input id="noteDate" type="date"></div>
+  <div class="field"><label>التفاصيل</label><textarea id="noteText"></textarea></div>
   <button onclick="addNote()">حفظ الملاحظة</button>
+  <hr><h3>ملاحظاتي ومواعيدي</h3><div id="notesList"></div>
  </div>
- <div class="card"><h3>مواعيدي وملاحظاتي</h3><div id="notes"></div></div>
 </section>
 
 <section id="documents" class="page">
  <div class="card">
   <h3>محرر المستندات القانونية</h3>
-  <div class="field"><label>عنوان المستند</label><input id="docTitle" placeholder="عنوان المذكرة"></div>
-  <div class="field"><label>محتوى المستند</label><textarea id="docText" style="min-height:280px" placeholder="اكتب المستند هنا..."></textarea></div>
+  <div class="field"><label>عنوان المستند</label><input id="docTitle" value="مستند قانوني"></div>
+  <div class="field"><label>محتوى المستند</label><textarea id="docContent" style="min-height:300px" placeholder="اكتب نص المستند القانوني هنا..."></textarea></div>
   <div class="actions">
-   <button onclick="downloadTXT()">تنزيل TXT</button>
+   <button onclick="downloadText()">تنزيل TXT</button>
    <button onclick="downloadWord()">تنزيل Word</button>
-   <button onclick="printDoc()">طباعة / حفظ PDF</button>
+   <button onclick="printDocument()">طباعة / حفظ PDF</button>
   </div>
-  <hr>
-  <h3>الكتابة بالصوت</h3>
-  <p class="muted">تحتاج هذه الخاصية إلى متصفح يدعم التعرف على الصوت وإذن الميكروفون.</p>
-  <button onclick="startVoice()">🎙️ بدء الإملاء</button>
+  <hr><h3>الإملاء الصوتي</h3>
+  <p class="muted">يتطلب متصفحاً يدعم التعرف على الكلام.</p>
+  <button class="green" onclick="startVoice()">بدء الإملاء الصوتي</button>
   <button class="danger" onclick="stopVoice()">إيقاف</button>
-  <p id="voiceMsg"></p>
+  <p id="voiceStatus" class="muted"></p>
  </div>
 </section>
 
 <section id="adminAccess" class="page">
  <div class="card" style="max-width:550px;margin:auto">
-  <h3>إدارة المنصة</h3>
-  <div id="adminSetup">
-   <div class="notice">إنشاء المدير الأول لهذه النسخة التجريبية. اختر بيانات دخول خاصة بك.</div>
-   <div class="field"><label>اسم المدير</label><input id="aName"></div>
-   <div class="field"><label>البريد الإلكتروني</label><input id="aEmail" type="email"></div>
-   <div class="field"><label>كلمة المرور (10 أحرف على الأقل)</label><input id="aPass" type="password"></div>
-   <button onclick="createAdmin()">إنشاء المدير الأول</button>
-  </div>
-  <div id="adminLogin" class="hidden">
-   <div class="field"><label>البريد الإلكتروني للمدير</label><input id="alEmail" type="email"></div>
-   <div class="field"><label>كلمة المرور</label><input id="alPass" type="password"></div>
-   <button onclick="adminLogin()">دخول المدير</button>
-  </div>
+  <h3>دخول إدارة المنصة</h3>
+  <div class="notice">إذا لم يتم إنشاء مدير بعد، فسيكون أول تسجيل دخول هنا هو إنشاء حساب المدير الأول.</div>
+  <div class="field"><label>اسم المدير</label><input id="adminName"></div>
+  <div class="field"><label>كلمة مرور المدير</label><input id="adminPass" type="password"></div>
+  <button onclick="adminLogin()">دخول الإدارة</button>
   <p id="adminMsg"></p>
  </div>
 </section>
 
 <section id="admin" class="page">
  <div class="card">
-  <h2>لوحة تحكم المدير</h2>
-  <div class="grid">
-   <div class="card"><h3>طلبات الانتظار</h3><strong id="countPending">0</strong></div>
-   <div class="card"><h3>الحسابات المفعلة</h3><strong id="countApproved">0</strong></div>
-   <div class="card"><h3>الحسابات الموقوفة</h3><strong id="countSuspended">0</strong></div>
+  <h3>لوحة إدارة المنصة</h3>
+  <div class="actions">
+   <button onclick="renderAdmin()">تحديث البيانات</button>
+   <button class="danger" onclick="adminLogout()">الخروج من الإدارة</button>
   </div>
  </div>
- <div class="card"><h3>إدارة الحسابات</h3><div id="adminUsers"></div></div>
+ <div class="card"><h3>طلبات التسجيل المعلقة</h3><div id="pendingUsers"></div></div>
+ <div class="card"><h3>الحسابات المعتمدة والموقوفة</h3><div id="allUsers"></div></div>
  <div class="card"><h3>إدارة المنشورات</h3><div id="adminPosts"></div></div>
- <button class="danger" onclick="adminLogout()">تسجيل خروج المدير</button>
 </section>
 
 </main>
 
 <footer>
- © Mstchrk | مستشارك
- <br>
- <button onclick="openAdmin()">دخول إدارة المنصة</button>
+ Mstchrk | مستشارك — منصة العدالة والمحاماة
+ <br><button onclick="go('adminAccess')">إدارة المنصة</button>
 </footer>
 
 <script>
-// قاعدة بيانات النسخة التجريبية
-const KEY="MSTCHRK_SINGLE_FILE_V2";
-let db;
-try{
- db=JSON.parse(localStorage.getItem(KEY))||{users:[],posts:[],notes:[],admin:null};
-}catch(e){
- db={users:[],posts:[],notes:[],admin:null};
-}
+"use strict";
+
+/* =========================
+   قاعدة بيانات الموقع
+========================= */
+
+const DB_KEY="mstchrk_database_v4";
+let db=loadDB();
 let current=null;
 let adminOn=false;
 let recognition=null;
 
-function save(){
+function loadDB(){
  try{
-  localStorage.setItem(KEY,JSON.stringify(db));
+  const d=JSON.parse(localStorage.getItem(DB_KEY)||"null");
+  const x=d||{
+   users:[],posts:[],notes:[],friendRequests:[],
+   friends:[],blocks:[],admin:null
+  };
+  x.users ||= [];
+  x.posts ||= [];
+  x.notes ||= [];
+  x.friendRequests ||= [];
+  x.friends ||= [];
+  x.blocks ||= [];
+  return x;
  }catch(e){
-  alert("مساحة التخزين ممتلئة. حاول استخدام صور أصغر.");
+  return {users:[],posts:[],notes:[],friendRequests:[],friends:[],blocks:[],admin:null};
  }
 }
-function go(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
- if(id==="dashboard")openDashboard();
- if(id==="profile")renderProfile();
- if(id==="feed")renderPosts();
- if(id==="calendar")renderNotes();
- if(id==="admin")renderAdmin();
+function save(){
+ localStorage.setItem(DB_KEY,JSON.stringify(db));
 }
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function uid(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 }
-function roleName(r){
- return ({lawyer:"محامٍ",client:"عميل",agent:"وسيط عقاري",researcher:"باحث قانوني",trainee:"متدرب",judge:"قاضٍ"})[r]||r;
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function readImage(file,callback){
- if(!file){callback("");return;}
- if(!file.type.startsWith("image/")){alert("اختر ملف صورة صالحاً.");return;}
- if(file.size>1200000){alert("حجم الصورة كبير. اختر صورة أقل من 1.2 ميجابايت.");return;}
- const reader=new FileReader();
- reader.onload=()=>callback(reader.result);
- reader.readAsDataURL(file);
+function userById(id){return db.users.find(u=>u.id===id)}
+function roleName(role){
+ return {
+  lawyer:"محامٍ",client:"عميل",agent:"وسيط عقاري",
+  researcher:"باحث قانوني",trainee:"متدرب",judge:"قاضٍ"
+ }[role]||"مستخدم";
+}
+function statusName(s){
+ return {pending:"قيد المراجعة",approved:"معتمد",suspended:"موقوف"}[s]||s;
+}
+function msg(id,t){
+ const el=document.getElementById(id);
+ if(el)el.textContent=t;
+}
+function blockedBetween(a,b){
+ return db.blocks.some(x=>
+  (x.by===a&&x.user===b)||(x.by===b&&x.user===a)
+ );
+}
+function areFriends(a,b){
+ return db.friends.some(x=>
+  (x.user1===a&&x.user2===b)||(x.user1===b&&x.user2===a)
+ );
+}
+function safeImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){resolve("");return}
+  if(!file.type.startsWith("image/")){
+   reject(new Error("الملف المختار ليس صورة"));
+   return;
+  }
+  if(file.size>1200000){
+   reject(new Error("حجم الصورة يجب ألا يتجاوز 1.2 ميجابايت"));
+   return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("تعذر قراءة الصورة"));
+  reader.readAsDataURL(file);
+ }
+ );
 }
 
-// التسجيل
-document.getElementById("registerForm").addEventListener("submit",function(e){
+/* =========================
+   التنقل بين الصفحات
+========================= */
+
+function go(page){
+ const privatePages=[
+  "dashboard","profile","directory","friends",
+  "blocked","posts","notes","documents"
+ ];
+ if(privatePages.includes(page)&&!current){
+  page="login";
+ }
+ if(page==="admin"&&!adminOn)page="adminAccess";
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const el=document.getElementById(page);
+ if(el)el.classList.add("active");
+
+ if(page==="dashboard")renderDashboard();
+ if(page==="profile")renderProfile();
+ if(page==="directory")renderDirectory();
+ if(page==="friends")renderFriends();
+ if(page==="blocked")renderBlocked();
+ if(page==="posts")renderPosts();
+ if(page==="notes")renderNotes();
+ if(page==="admin")renderAdmin();
+ if(page==="home")renderPublic();
+
+ updateNavigation();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateNavigation(){
+ const nav=document.getElementById("nav");
+ if(!nav)return;
+ if(current){
+  nav.innerHTML=`
+   <button onclick="go('home')">الرئيسية</button>
+   <button onclick="go('dashboard')">لوحتي</button>
+   <button onclick="go('directory')">الأعضاء</button>
+   <button onclick="go('friends')">الأصدقاء</button>
+   <button onclick="logout()">خروج</button>`;
+ }else{
+  nav.innerHTML=`
+   <button onclick="go('home')">الرئيسية</button>
+   <button onclick="go('register')">إنشاء حساب</button>
+   <button onclick="go('login')">دخول</button>`;
+ }
+}
+
+/* =========================
+   إنشاء الحساب
+========================= */
+
+document.getElementById("registerForm").addEventListener("submit",async function(e){
  e.preventDefault();
+
+ const role=document.getElementById("rRole").value;
+ const name=document.getElementById("rName").value.trim();
+ const national=document.getElementById("rNational").value.trim();
+ const license=document.getElementById("rLicense").value.trim();
+ const phone=document.getElementById("rPhone").value.trim();
  const email=document.getElementById("rEmail").value.trim().toLowerCase();
- const password=document.getElementById("rPass").value;
- const confirm=document.getElementById("rConfirm").value;
- const msg=document.getElementById("registerMsg");
- if(password!==confirm){msg.textContent="كلمتا المرور غير متطابقتين.";return;}
- if(password.length<8){msg.textContent="كلمة المرور يجب أن تكون 8 أحرف على الأقل.";return;}
- if(db.users.some(u=>u.email===email)){msg.textContent="البريد مسجل مسبقاً.";return;}
- if(!document.getElementById("rAgree").checked){msg.textContent="يجب الموافقة على الشروط.";return;}
- const file=document.getElementById("rPhoto").files[0];
- readImage(file,photo=>{
-  const user={
-   id:Date.now(),role:document.getElementById("rRole").value,
-   name:document.getElementById("rName").value.trim(),
-   national:document.getElementById("rNational").value,
-   license:document.getElementById("rLicense").value,
-   phone:document.getElementById("rPhone").value,
-   email,city:document.getElementById("rCity").value,
-   address:document.getElementById("rAddress").value,
-   password,signature:document.getElementById("rSignature").value,
-   photo,bio:"",status:"pending",created:new Date().toISOString()
-  };
-  db.users.push(user);save();
-  document.getElementById("registerForm").reset();
-  msg.innerHTML='<div class="notice">تم إرسال طلبك بنجاح. انتظر موافقة المدير لتفعيل الحساب.</div>';
- });
+ const city=document.getElementById("rCity").value.trim();
+ const address=document.getElementById("rAddress").value.trim();
+ const pass=document.getElementById("rPass").value;
+ const confirmPass=document.getElementById("rConfirm").value;
+ const signature=document.getElementById("rSignature").value.trim();
+
+ if(pass.length<8){msg("registerMsg","كلمة المرور يجب ألا تقل عن 8 أحرف.");return}
+ if(pass!==confirmPass){msg("registerMsg","كلمتا المرور غير متطابقتين.");return}
+ if(!document.getElementById("rAgree").checked){msg("registerMsg","يجب الموافقة على وثيقة الاشتراك.");return}
+ if(db.users.some(u=>u.email===email)){msg("registerMsg","البريد الإلكتروني مسجل مسبقاً.");return}
+ if(db.users.some(u=>u.national===national)){msg("registerMsg","رقم البطاقة مسجل مسبقاً.");return}
+
+ try{
+  const photo=await safeImage(document.getElementById("rPhoto").files[0]);
+  db.users.push({
+   id:uid(),role,name,national,license,phone,email,
+   city,address,pass,signature,photo,
+   status:"pending",
+   created:new Date().toISOString()
+  });
+  save();
+  this.reset();
+  msg("registerMsg","تم إرسال طلب التسجيل بنجاح. الحساب ينتظر موافقة الإدارة.");
+ }catch(err){
+  msg("registerMsg",err.message);
+ }
 });
 
-// الدخول والخروج
+/* =========================
+   تسجيل الدخول والخروج
+========================= */
+
 function login(){
  const email=document.getElementById("lEmail").value.trim().toLowerCase();
  const pass=document.getElementById("lPass").value;
- const u=db.users.find(x=>x.email===email&&x.password===pass);
- const msg=document.getElementById("loginMsg");
- if(!u){msg.textContent="بيانات الدخول غير صحيحة.";return;}
- if(u.status==="pending"){msg.textContent="حسابك قيد مراجعة المدير.";return;}
- if(u.status==="suspended"){msg.textContent="تم إيقاف الحساب. راجع الإدارة.";return;}
- if(u.status!=="approved"){msg.textContent="لا يمكن الدخول بهذا الحساب.";return;}
- current=u;go("dashboard");
+ const u=db.users.find(x=>x.email===email&&x.pass===pass);
+
+ if(!u){msg("loginMsg","البريد الإلكتروني أو كلمة المرور غير صحيحة.");return}
+ if(u.status==="pending"){msg("loginMsg","حسابك قيد مراجعة الإدارة.");return}
+ if(u.status==="suspended"){msg("loginMsg","تم إيقاف حسابك من الإدارة.");return}
+ if(u.status!=="approved"){msg("loginMsg","لا يمكن الدخول بهذا الحساب.");return}
+
+ current=u;
+ document.getElementById("lPass").value="";
+ msg("loginMsg","");
+ go("dashboard");
 }
-function logout(){current=null;go("home");}
-function openDashboard(){
- if(!current){go("login");return;}
- document.getElementById("welcome").textContent="مرحباً "+current.name+" — "+roleName(current.role);
+function logout(){
+ current=null;
+ go("home");
 }
 function needUser(){
- if(!current){go("login");return false;}
- if(current.status!=="approved"){current=null;go("login");return false;}
+ if(!current){go("login");return false}
+ const actual=userById(current.id);
+ if(!actual||actual.status!=="approved"){
+  current=null;go("login");return false;
+ }
+ current=actual;
  return true;
 }
 
-// الملف الشخصي
+/* =========================
+   لوحة المستخدم
+========================= */
+
+function renderDashboard(){
+ if(!needUser())return;
+ const friends=db.friends.filter(f=>f.user1===current.id||f.user2===current.id);
+ const requests=db.friendRequests.filter(r=>r.to===current.id&&r.status==="pending");
+ const posts=db.posts.filter(p=>p.userId===current.id);
+ const notes=db.notes.filter(n=>n.userId===current.id);
+
+ document.getElementById("welcomeUser").innerHTML=`
+  <h3>مرحباً ${esc(current.name)}</h3>
+  <span class="badge">${esc(roleName(current.role))}</span>
+  <p class="muted">حالة الحساب: ${statusName(current.status)}</p>`;
+ document.getElementById("dashFriends").textContent=friends.length;
+ document.getElementById("dashRequests").textContent=requests.length;
+ document.getElementById("dashPosts").textContent=posts.length;
+ document.getElementById("dashNotes").textContent=notes.length;
+}
+
+/* =========================
+   الملف الشخصي
+========================= */
+
 function renderProfile(){
  if(!needUser())return;
- document.getElementById("profileDetails").innerHTML=`
- ${current.photo?`<img class="avatar" src="${current.photo}" alt="الصورة الشخصية">`:""}
- <p><b>الاسم:</b> ${esc(current.name)}</p>
- <p><b>نوع الحساب:</b> ${roleName(current.role)}</p>
- <p><b>البريد:</b> ${esc(current.email)}</p>
- <p><b>الهاتف:</b> ${esc(current.phone)}</p>
- <p><b>رقم الترخيص:</b> ${esc(current.license||"غير مسجل")}</p>
- <p><b>المدينة:</b> ${esc(current.city)}</p>
- <p><b>التوقيع:</b> ${esc(current.signature)}</p>`;
- document.getElementById("bio").value=current.bio||"";
-}
-function saveProfile(){
- if(!needUser())return;
- current.bio=document.getElementById("bio").value;
- const f=document.getElementById("newPhoto").files[0];
- readImage(f,img=>{
-  if(img)current.photo=img;
-  save();renderProfile();alert("تم حفظ الملف الشخصي.");
+ document.getElementById("profileContent").innerHTML=`
+  ${current.photo?`<img class="avatar" src="${current.photo}" alt="الصورة الشخصية">`:""}
+  <h3>${esc(current.name)}</h3>
+  <p>نوع الحساب: ${esc(roleName(current.role))}</p>
+  <p>البريد الإلكتروني: ${esc(current.email)}</p>
+  <p>الهاتف: ${esc(current.phone)}</p>
+  <p>المدينة: ${esc(current.city)}</p>
+  <p>العنوان: ${esc(current.address)}</p>
+  <p>رقم المزاولة: ${esc(current.license)}</p>
+  <p>التوقيع: ${esc(current.signature)}</p>`;
+
+ ["editName","editPhone","editCity","editAddress","editSignature"].forEach(id=>{
+  const map={
+   editName:"name",editPhone:"phone",editCity:"city",
+   editAddress:"address",editSignature:"signature"
+  };
+  document.getElementById(id).value=current[map[id]]||"";
  });
+}
+async function updateProfile(){
+ if(!needUser())return;
+ try{
+  const photo=await safeImage(document.getElementById("editPhoto").files[0]);
+  current.name=document.getElementById("editName").value.trim();
+  current.phone=document.getElementById("editPhone").value.trim();
+  current.city=document.getElementById("editCity").value.trim();
+  current.address=document.getElementById("editAddress").value.trim();
+  current.signature=document.getElementById("editSignature").value.trim();
+  if(photo)current.photo=photo;
+  save();
+  renderProfile();
+  alert("تم حفظ تعديلات الملف الشخصي.");
+ }catch(err){alert(err.message)}
 }
 function changePassword(){
  if(!needUser())return;
  const old=document.getElementById("oldPass").value;
- const n=document.getElementById("newPass").value;
- const c=document.getElementById("confirmPass").value;
- const m=document.getElementById("passMsg");
- if(old!==current.password){m.textContent="كلمة المرور الحالية غير صحيحة.";return;}
- if(n.length<8){m.textContent="كلمة المرور الجديدة قصيرة.";return;}
- if(n!==c){m.textContent="تأكيد كلمة المرور غير مطابق.";return;}
- current.password=n;save();
- m.textContent="تم تغيير كلمة المرور في هذه النسخة التجريبية.";
+ const next=document.getElementById("newPass").value;
+ const confirm=document.getElementById("confirmPass").value;
+ if(old!==current.pass){alert("كلمة المرور الحالية غير صحيحة.");return}
+ if(next.length<8){alert("كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف.");return}
+ if(next!==confirm){alert("تأكيد كلمة المرور غير مطابق.");return}
+ current.pass=next;save();
+ ["oldPass","newPass","confirmPass"].forEach(id=>document.getElementById(id).value="");
+ alert("تم تغيير كلمة المرور.");
 }
 
-// المنشورات
-function createPost(){
+/* =========================
+   دليل الأعضاء
+========================= */
+
+function renderDirectory(){
  if(!needUser())return;
- const text=document.getElementById("postText").value.trim();
- const f=document.getElementById("postPhoto").files[0];
- if(!text&&!f){alert("اكتب نصاً أو اختر صورة.");return;}
- readImage(f,img=>{
-  db.posts.unshift({id:Date.now(),userId:current.id,name:current.name,text,image:img,likes:[],comments:[],date:new Date().toLocaleString("ar")});
-  save();document.getElementById("postText").value="";
-  document.getElementById("postPhoto").value="";renderPosts();
- });
+ const search=(document.getElementById("directorySearch").value||"").toLowerCase();
+ const users=db.users.filter(u=>
+  u.id!==current.id&&u.status==="approved"&&
+  !blockedBetween(current.id,u.id)&&
+  [u.name,u.city,roleName(u.role)].join(" ").toLowerCase().includes(search)
+ );
+ const box=document.getElementById("directoryList");
+ if(!users.length){box.innerHTML='<div class="empty">لا توجد حسابات مطابقة.</div>';return}
+
+ box.innerHTML=users.map(u=>{
+  const relation=areFriends(current.id,u.id);
+  const sent=db.friendRequests.some(r=>r.from===current.id&&r.to===u.id&&r.status==="pending");
+  const received=db.friendRequests.some(r=>r.from===u.id&&r.to===current.id&&r.status==="pending");
+  let action=relation?'<span class="badge">صديق</span>':
+   sent?'<span class="badge">تم إرسال الطلب</span>':
+   received?`<button onclick="acceptFriend('${u.id}')">قبول طلب الصداقة</button>`:
+   `<button onclick="sendFriend('${u.id}')">إضافة صديق</button>`;
+
+  return `<div class="card">
+   <div class="row">
+    <div>${u.photo?`<img class="avatar" src="${u.photo}" alt="الصورة">`:""}</div>
+    <div><h3>${esc(u.name)}</h3><p>${esc(roleName(u.role))}</p><p class="muted">${esc(u.city||"")}</p></div>
+   </div>
+   <div class="actions">${action}<button class="danger" onclick="blockUser('${u.id}')">حظر</button></div>
+  </div>`;
+ }).join("");
 }
+
+/* =========================
+   الصداقة والطلبات
+========================= */
+
+function sendFriend(id){
+ if(!needUser())return;
+ if(id===current.id||!userById(id))return;
+ if(blockedBetween(current.id,id)){alert("لا يمكن إرسال الطلب بسبب وجود حظر.");return}
+ if(areFriends(current.id,id)){alert("هذا العضو صديق بالفعل.");return}
+ if(db.friendRequests.some(r=>r.from===current.id&&r.to===id&&r.status==="pending")){
+  alert("طلب الصداقة مرسل مسبقاً.");return;
+ }
+ const reverse=db.friendRequests.find(r=>r.from===id&&r.to===current.id&&r.status==="pending");
+ if(reverse){acceptFriend(id);return}
+ db.friendRequests.push({id:uid(),from:current.id,to:id,status:"pending",date:new Date().toISOString()});
+ save();renderDirectory();alert("تم إرسال طلب الصداقة.");
+}
+function acceptFriend(id){
+ if(!needUser())return;
+ const r=db.friendRequests.find(x=>x.from===id&&x.to===current.id&&x.status==="pending");
+ if(!r||blockedBetween(current.id,id))return;
+ r.status="accepted";
+ if(!areFriends(current.id,id)){
+  db.friends.push({id:uid(),user1:current.id,user2:id,date:new Date().toISOString()});
+ }
+ save();renderFriends();alert("تم قبول طلب الصداقة.");
+}
+function rejectFriend(id){
+ const r=db.friendRequests.find(x=>x.from===id&&x.to===current.id&&x.status==="pending");
+ if(!r)return;r.status="rejected";save();renderFriends();
+}
+function cancelFriendRequest(id){
+ const r=db.friendRequests.find(x=>x.from===current.id&&x.to===id&&x.status==="pending");
+ if(!r)return;r.status="cancelled";save();renderFriends();
+}
+function removeFriend(id){
+ if(!needUser()||!confirm("هل تريد إزالة هذا الصديق؟"))return;
+ db.friends=db.friends.filter(f=>!((f.user1===current.id&&f.user2===id)||(f.user2===current.id&&f.user1===id)));
+ save();renderFriends();
+}
+function renderFriends(){
+ if(!needUser())return;
+ const incoming=db.friendRequests.filter(r=>r.to===current.id&&r.status==="pending");
+ const outgoing=db.friendRequests.filter(r=>r.from===current.id&&r.status==="pending");
+ const relations=db.friends.filter(f=>f.user1===current.id||f.user2===current.id);
+
+ document.getElementById("incomingRequests").innerHTML=incoming.length?incoming.map(r=>{
+  const u=userById(r.from);if(!u)return "";
+  return `<div class="card"><b>${esc(u.name)}</b><div class="actions">
+   <button class="green" onclick="acceptFriend('${u.id}')">قبول</button>
+   <button class="danger" onclick="rejectFriend('${u.id}')">رفض</button>
+   <button class="secondary" onclick="blockUser('${u.id}')">حظر</button>
+  </div></div>`;
+ }).join(""):'<p class="empty">لا توجد طلبات واردة.</p>';
+
+ document.getElementById("outgoingRequests").innerHTML=outgoing.length?outgoing.map(r=>{
+  const u=userById(r.to);if(!u)return "";
+  return `<div class="card">${esc(u.name)} <button class="danger" onclick="cancelFriendRequest('${u.id}')">إلغاء الطلب</button></div>`;
+ }).join(""):'<p class="empty">لا توجد طلبات مرسلة.</p>';
+
+ document.getElementById("friendsList").innerHTML=relations.length?relations.map(r=>{
+  const id=r.user1===current.id?r.user2:r.user1;
+  const u=userById(id);if(!u)return "";
+  return `<div class="card"><b>${esc(u.name)}</b><p>${esc(roleName(u.role))}</p>
+   <div class="actions"><button class="secondary" onclick="removeFriend('${u.id}')">إزالة الصديق</button>
+   <button class="danger" onclick="blockUser('${u.id}')">حظر</button></div></div>`;
+ }).join(""):'<p class="empty">لا يوجد أصدقاء حتى الآن.</p>';
+}
+
+/* =========================
+   الحظر وإلغاء الحظر
+========================= */
+
+function blockUser(id){
+ if(!needUser()||id===current.id||!userById(id))return;
+ if(db.blocks.some(b=>b.by===current.id&&b.user===id)){alert("هذا الحساب محظور بالفعل.");return}
+ if(!confirm("هل تريد حظر هذا العضو؟"))return;
+
+ db.blocks.push({id:uid(),by:current.id,user:id,date:new Date().toISOString()});
+ db.friendRequests=db.friendRequests.filter(r=>!((r.from===current.id&&r.to===id)||(r.from===id&&r.to===current.id)));
+ db.friends=db.friends.filter(f=>!((f.user1===current.id&&f.user2===id)||(f.user2===current.id&&f.user1===id)));
+ save();go("blocked");alert("تم حظر الحساب.");
+}
+function unblockUser(id){
+ if(!needUser())return;
+ db.blocks=db.blocks.filter(b=>!(b.by===current.id&&b.user===id));
+ save();renderBlocked();
+}
+function renderBlocked(){
+ if(!needUser())return;
+ const list=db.blocks.filter(b=>b.by===current.id);
+ document.getElementById("blockedList").innerHTML=list.length?list.map(b=>{
+  const u=userById(b.user);if(!u)return "";
+  return `<div class="card"><b>${esc(u.name)}</b><button class="secondary" onclick="unblockUser('${u.id}')">إلغاء الحظر</button></div>`;
+ }).join(""):'<p class="empty">قائمة الحظر فارغة.</p>';
+}
+
+/* =========================
+   المنشورات والتعليقات
+========================= */
+
 function renderPosts(){
  if(!needUser())return;
- const box=document.getElementById("posts");box.innerHTML="";
- if(!db.posts.length){box.textContent="لا توجد منشورات حتى الآن.";return;}
- db.posts.forEach(p=>{
-  const liked=p.likes.includes(current.id);
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<b>${esc(p.name)}</b><p class="muted">${esc(p.date)}</p>
-  <p>${esc(p.text).replace(/\n/g,"<br>")}</p>
-  ${p.image?`<img class="post-image" src="${p.image}" alt="صورة المنشور">`:""}
-  <p>الإعجابات: ${p.likes.length}</p>
-  <div class="actions">
-   <button class="secondary" data-like>${liked?"إلغاء الإعجاب":"إعجاب"}</button>
-   ${p.userId===current.id?'<button class="danger" data-delete>حذف المنشور</button>':""}
-  </div>
-  <div class="field"><input data-comment placeholder="اكتب تعليقاً"><button data-send>إرسال التعليق</button></div>
-  <div data-comments></div>`;
-  const comments=el.querySelector("[data-comments]");
-  p.comments.forEach(c=>{
-   const line=document.createElement("p");line.className="notice";
-   line.textContent=c.name+": "+c.text;comments.appendChild(line);
-  });
-  el.querySelector("[data-like]").onclick=()=>toggleLike(p.id);
-  const del=el.querySelector("[data-delete]");
-  if(del)del.onclick=()=>deletePost(p.id);
-  el.querySelector("[data-send]").onclick=()=>{
-   const input=el.querySelector("[data-comment]");
-   const value=input.value.trim();if(!value)return;
-   p.comments.push({name:current.name,userId:current.id,text:value});
-   save();renderPosts();
-  };
-  box.appendChild(el);
- });
+ const list=db.posts.filter(p=>!blockedBetween(current.id,p.userId));
+ const box=document.getElementById("postsList");
+ if(!list.length){box.innerHTML='<div class="empty">لا توجد منشورات.</div>';return}
+
+ box.innerHTML=list.slice().reverse().map(p=>{
+  const u=userById(p.userId);if(!u)return "";
+  const liked=(p.likes||[]).includes(current.id);
+  const comments=(p.comments||[]).filter(c=>!blockedBetween(current.id,c.userId));
+  return `<div class="card">
+   <b>${esc(u.name)}</b><p class="muted">${esc(p.date||"")}</p>
+   <p>${esc(p.text).replace(/\n/g,"<br>")}</p>
+   ${p.photo?`<img class="post-image" src="${p.photo}" alt="صورة المنشور">`:""}
+   <div class="actions">
+    <button class="secondary" onclick="likePost('${p.id}')">${liked?"إلغاء الإعجاب":"إعجاب"} (${(p.likes||[]).length})</button>
+    ${p.userId===current.id?`<button class="danger" onclick="deletePost('${p.id}')">حذف المنشور</button>`:""}
+   </div>
+   <div>${comments.map(c=>`<p class="muted"><b>${esc((userById(c.userId)||{}).name||"عضو")}:</b> ${esc(c.text)}</p>`).join("")}</div>
+   <div class="row"><input id="comment-${p.id}" placeholder="اكتب تعليقاً"><button onclick="commentPost('${p.id}')">تعليق</button></div>
+  </div>`;
+ }).join("");
 }
-function toggleLike(id){
- const p=db.posts.find(x=>x.id===id);if(!p)return;
- if(p.likes.includes(current.id))p.likes=p.likes.filter(x=>x!==current.id);
- else p.likes.push(current.id);
+async function addPost(){
+ if(!needUser())return;
+ const textValue=document.getElementById("postText").value.trim();
+ const file=document.getElementById("postPhoto").files[0];
+ if(!textValue&&!file){alert("اكتب منشوراً أو أرفق صورة.");return}
+ try{
+  const photo=await safeImage(file);
+  db.posts.push({id:uid(),userId:current.id,text:textValue,photo,likes:[],comments:[],date:new Date().toLocaleString("ar")});
+  save();document.getElementById("postText").value="";
+  document.getElementById("postPhoto").value="";renderPosts();
+ }catch(err){alert(err.message)}
+}
+function likePost(id){
+ if(!needUser())return;
+ const p=db.posts.find(x=>x.id===id);
+ if(!p||blockedBetween(current.id,p.userId))return;
+ p.likes||=[];
+ p.likes.includes(current.id)?p.likes=p.likes.filter(x=>x!==current.id):p.likes.push(current.id);
+ save();renderPosts();
+}
+function commentPost(id){
+ if(!needUser())return;
+ const p=db.posts.find(x=>x.id===id);
+ const input=document.getElementById("comment-"+id);
+ if(!p||!input||!input.value.trim()||blockedBetween(current.id,p.userId))return;
+ p.comments||=[];
+ p.comments.push({userId:current.id,text:input.value.trim()});
  save();renderPosts();
 }
 function deletePost(id){
+ if(!needUser())return;
  const p=db.posts.find(x=>x.id===id);
  if(!p||p.userId!==current.id)return;
- if(confirm("هل تريد حذف المنشور؟")){
-  db.posts=db.posts.filter(x=>x.id!==id);save();renderPosts();
- }
+ if(!confirm("هل تريد حذف المنشور؟"))return;
+ db.posts=db.posts.filter(x=>x.id!==id);save();renderPosts();
 }
 
-// المفكرة
+/* =========================
+   المفكرة والمواعيد
+========================= */
+
+function renderNotes(){
+ if(!needUser())return;
+ const notes=db.notes.filter(n=>n.userId===current.id);
+ document.getElementById("notesList").innerHTML=notes.length?notes.slice().reverse().map(n=>`
+  <div class="card"><h3>${esc(n.title)}</h3><p>${esc(n.date||"بدون تاريخ")}</p>
+  <p>${esc(n.text)}</p><button class="danger" onclick="deleteNote('${n.id}')">حذف</button></div>
+ `).join(""):'<p class="empty">المفكرة فارغة.</p>';
+}
 function addNote(){
  if(!needUser())return;
  const title=document.getElementById("noteTitle").value.trim();
- const body=document.getElementById("noteBody").value.trim();
- if(!title||!body){alert("أدخل العنوان والتفاصيل.");return;}
- db.notes.push({id:Date.now(),userId:current.id,title,body,date:document.getElementById("noteDate").value});
- save();document.getElementById("noteTitle").value="";
- document.getElementById("noteBody").value="";
- document.getElementById("noteDate").value="";renderNotes();
+ const date=document.getElementById("noteDate").value;
+ const textValue=document.getElementById("noteText").value.trim();
+ if(!title&&!textValue){alert("أدخل عنواناً أو تفاصيل.");return}
+ db.notes.push({id:uid(),userId:current.id,title,date,text:textValue});
+ save();
+ ["noteTitle","noteDate","noteText"].forEach(id=>document.getElementById(id).value="");
+ renderNotes();
 }
-function renderNotes(){
+function deleteNote(id){
  if(!needUser())return;
- const box=document.getElementById("notes");box.innerHTML="";
- const list=db.notes.filter(n=>n.userId===current.id);
- if(!list.length){box.textContent="لا توجد ملاحظات محفوظة.";return;}
- list.forEach(n=>{
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p class="muted">الموعد: ${esc(n.date||"غير محدد")}</p><button class="danger">حذف</button>`;
-  el.querySelector("button").onclick=()=>{
-   if(confirm("حذف هذه الملاحظة؟")){
-    db.notes=db.notes.filter(x=>x.id!==n.id);save();renderNotes();
-   }
-  };
-  box.appendChild(el);
- });
+ db.notes=db.notes.filter(n=>!(n.id===id&&n.userId===current.id));
+ save();renderNotes();
 }
 
-// المستندات
-function fileDownload(content,name,type){
+/* =========================
+   محرر المستندات
+========================= */
+
+function downloadFile(name,content,type){
  const blob=new Blob([content],{type});
  const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
-function downloadTXT(){
+function downloadText(){
  const title=document.getElementById("docTitle").value||"مستند";
- fileDownload(document.getElementById("docText").value,title+".txt","text/plain;charset=utf-8");
+ downloadFile(title+".txt",document.getElementById("docContent").value,"text/plain;charset=utf-8");
 }
 function downloadWord(){
  const title=document.getElementById("docTitle").value||"مستند";
- const text=document.getElementById("docText").value;
- const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="UTF-8"><body><h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,"<br>")}</p></body></html>`;
- fileDownload(html,title+".doc","application/msword");
+ const content=document.getElementById("docContent").value;
+ const html=`<html><head><meta charset="UTF-8"></head><body dir="rtl"><h2>${esc(title)}</h2><p>${esc(content).replace(/\n/g,"<br>")}</p></body></html>`;
+ downloadFile(title+".doc",html,"application/msword");
 }
-function printDoc(){
- const title=document.getElementById("docTitle").value||"مستند";
- const text=document.getElementById("docText").value;
+function printDocument(){
+ const title=esc(document.getElementById("docTitle").value||"مستند");
+ const content=esc(document.getElementById("docContent").value).replace(/\n/g,"<br>");
  const w=window.open("","_blank");
- if(!w){alert("اسمح بفتح نافذة الطباعة.");return;}
- w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="UTF-8"><title>${esc(title)}</title><style>body{font-family:Tahoma;padding:35px;line-height:2}h2{text-align:center}</style><h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,"<br>")}</p><script>window.onload=()=>window.print()<\/script></html>`);
+ if(!w){alert("يرجى السماح بفتح النوافذ المنبثقة.");return}
+ w.document.write(`<html dir="rtl"><head><meta charset="UTF-8"><title>${title}</title></head>
+ <body style="font-family:Tahoma;padding:35px"><h2>${title}</h2><hr><p>${content}</p>
+ <script>window.onload=()=>window.print();<\/script></body></html>`);
  w.document.close();
 }
 
-// الإملاء الصوتي
+/* =========================
+   الإملاء الصوتي
+========================= */
+
 function startVoice(){
- const API=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!API){alert("المتصفح لا يدعم الإملاء الصوتي.");return;}
- if(recognition){recognition.stop();}
- recognition=new API();recognition.lang="ar-SA";
- recognition.continuous=true;recognition.interimResults=false;
- recognition.onresult=e=>{
-  let value="";
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   if(e.results[i].isFinal)value+=e.results[i][0].transcript+" ";
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){alert("المتصفح لا يدعم الإملاء الصوتي.");return}
+ if(recognition){recognition.stop();recognition=null}
+ recognition=new Speech();
+ recognition.lang="ar-YE";
+ recognition.continuous=true;
+ recognition.interimResults=false;
+ recognition.onresult=function(event){
+  let result="";
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   if(event.results[i].isFinal)result+=event.results[i][0].transcript+" ";
   }
-  document.getElementById("docText").value+=" "+value;
+  if(result)document.getElementById("docContent").value+=result;
  };
- recognition.onerror=()=>document.getElementById("voiceMsg").textContent="تعذر استخدام الميكروفون أو التعرف على الصوت.";
- recognition.onend=()=>document.getElementById("voiceMsg").textContent="توقف الإملاء الصوتي.";
- try{recognition.start();document.getElementById("voiceMsg").textContent="الإملاء الصوتي يعمل.";}
- catch(e){document.getElementById("voiceMsg").textContent="تعذر بدء الإملاء.";}
+ recognition.onerror=function(){msg("voiceStatus","حدث خطأ في التعرف على الصوت.")};
+ recognition.onend=function(){msg("voiceStatus","انتهى الإملاء الصوتي.")};
+ recognition.start();
+ msg("voiceStatus","الإملاء الصوتي يعمل.");
 }
 function stopVoice(){
- if(recognition){recognition.stop();recognition=null;}
- document.getElementById("voiceMsg").textContent="تم إيقاف الإملاء.";
+ if(recognition){recognition.stop();recognition=null}
+ msg("voiceStatus","تم إيقاف الإملاء.");
 }
 
-// المدير
-function openAdmin(){
- if(db.admin){
-  document.getElementById("adminSetup").classList.add("hidden");
-  document.getElementById("adminLogin").classList.remove("hidden");
- }else{
-  document.getElementById("adminSetup").classList.remove("hidden");
-  document.getElementById("adminLogin").classList.add("hidden");
- }
- go("adminAccess");
+/* =========================
+   المنشورات العامة
+========================= */
+
+function renderPublic(){
+ const el=document.getElementById("publicPosts");
+ if(!el)return;
+ const list=db.posts.slice().reverse().slice(0,10);
+ el.innerHTML=list.length?list.map(p=>{
+  const u=userById(p.userId);if(!u)return "";
+  return `<div class="card"><b>${esc(u.name)}</b><p>${esc(p.text)}</p>
+   ${p.photo?`<img class="post-image" src="${p.photo}" alt="صورة المنشور">`:""}
+  </div>`;
+ }).join(""):'<p class="empty">لا توجد منشورات عامة حتى الآن.</p>';
 }
-function createAdmin(){
- if(db.admin){alert("تم إنشاء المدير مسبقاً.");return;}
- const name=document.getElementById("aName").value.trim();
- const email=document.getElementById("aEmail").value.trim().toLowerCase();
- const pass=document.getElementById("aPass").value;
- if(!name||!email||pass.length<10){alert("أدخل البيانات كاملة واجعل كلمة المرور 10 أحرف على الأقل.");return;}
- db.admin={name,email,password:pass};save();
- document.getElementById("adminSetup").classList.add("hidden");
- document.getElementById("adminLogin").classList.remove("hidden");
- document.getElementById("adminMsg").textContent="تم إعداد المدير. سجل الدخول.";
-}
+
+/* =========================
+   إدارة المنصة
+========================= */
+
 function adminLogin(){
- if(!db.admin)return;
- const email=document.getElementById("alEmail").value.trim().toLowerCase();
- const pass=document.getElementById("alPass").value;
- if(email!==db.admin.email||pass!==db.admin.password){
-  document.getElementById("adminMsg").textContent="بيانات المدير غير صحيحة.";return;
+ const name=document.getElementById("adminName").value.trim();
+ const pass=document.getElementById("adminPass").value;
+ if(!name||!pass){msg("adminMsg","أدخل اسم المدير وكلمة المرور.");return}
+
+ if(!db.admin){
+  if(pass.length<8){msg("adminMsg","كلمة المرور يجب ألا تقل عن 8 أحرف.");return}
+  db.admin={name,pass};
+  save();adminOn=true;go("admin");
+  alert("تم إنشاء حساب المدير الأول على هذا المتصفح.");
+  return;
+ }
+ if(db.admin.name!==name||db.admin.pass!==pass){
+  msg("adminMsg","بيانات الإدارة غير صحيحة.");return;
  }
  adminOn=true;go("admin");
 }
-function adminLogout(){adminOn=false;go("home");}
+function adminLogout(){adminOn=false;go("home")}
+
 function renderAdmin(){
- if(!adminOn){go("adminAccess");return;}
- document.getElementById("countPending").textContent=db.users.filter(u=>u.status==="pending").length;
- document.getElementById("countApproved").textContent=db.users.filter(u=>u.status==="approved").length;
- document.getElementById("countSuspended").textContent=db.users.filter(u=>u.status==="suspended").length;
- const box=document.getElementById("adminUsers");box.innerHTML="";
- db.users.forEach(u=>{
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<h3>${esc(u.name)}</h3>
-  <p>النوع: ${roleName(u.role)}</p>
-  <p>البريد: ${esc(u.email)}</p>
-  <p>الهاتف: ${esc(u.phone)}</p>
-  <p>رقم الترخيص: ${esc(u.license||"غير مسجل")}</p>
-  <p>الحالة: ${esc(u.status)}</p>
-  <div class="actions">
-   <button class="green" data-status="approved">موافقة</button>
-   <button class="secondary" data-status="rejected">رفض الطلب</button>
-   <button class="danger" data-status="suspended">إيقاف</button>
-   <button data-status="approved">إعادة تفعيل</button>
-   <button class="danger" data-delete>حذف الحساب</button>
-  </div>`;
-  el.querySelectorAll("[data-status]").forEach(b=>{
-   b.onclick=()=>setStatus(u.id,b.dataset.status);
-  });
-  el.querySelector("[data-delete]").onclick=()=>removeUser(u.id);
-  box.appendChild(el);
- });
- const posts=document.getElementById("adminPosts");posts.innerHTML="";
- db.posts.forEach(p=>{
-  const el=document.createElement("div");el.className="card";
-  el.textContent=p.name+": "+p.text;
-  const b=document.createElement("button");b.className="danger";b.textContent="حذف المنشور";
-  b.onclick=()=>{db.posts=db.posts.filter(x=>x.id!==p.id);save();renderAdmin();};
-  el.appendChild(b);posts.appendChild(el);
- });
-}
-function setStatus(id,status){
  if(!adminOn)return;
- const u=db.users.find(x=>x.id===id);if(!u)return;
- u.status=status;save();renderAdmin();
+
+ const pending=db.users.filter(u=>u.status==="pending");
+ document.getElementById("pendingUsers").innerHTML=pending.length?pending.map(u=>`
+  <div class="card">
+   <h3>${esc(u.name)}</h3>
+   <p>نوع الحساب: ${esc(roleName(u.role))}</p>
+   <p>رقم البطاقة: ${esc(u.national)}</p>
+   <p>رقم المزاولة: ${esc(u.license)}</p>
+   <p>الهاتف: ${esc(u.phone)}</p>
+   <p>البريد: ${esc(u.email)}</p>
+   <p>المدينة: ${esc(u.city)}</p>
+   <div class="actions">
+    <button class="green" onclick="approveUser('${u.id}')">موافقة وتفعيل</button>
+    <button class="danger" onclick="rejectUser('${u.id}')">رفض وحذف</button>
+   </div>
+  </div>
+ `).join(""):'<p class="empty">لا توجد طلبات معلقة.</p>';
+
+ document.getElementById("allUsers").innerHTML=db.users.length?db.users.map(u=>`
+  <div class="card">
+   <b>${esc(u.name)}</b> <span class="badge">${esc(statusName(u.status))}</span>
+   <p>${esc(roleName(u.role))} — ${esc(u.email)}</p>
+   <div class="actions">
+    ${u.status==="approved"
+     ?`<button class="danger" onclick="suspendUser('${u.id}')">إيقاف الحساب</button>`
+     :`<button class="green" onclick="approveUser('${u.id}')">تفعيل الحساب</button>`}
+    <button class="danger" onclick="deleteUser('${u.id}')">حذف الحساب</button>
+   </div>
+  </div>
+ `).join(""):'<p class="empty">لا توجد حسابات.</p>';
+
+ document.getElementById("adminPosts").innerHTML=db.posts.length?db.posts.slice().reverse().map(p=>{
+  const u=userById(p.userId);
+  return `<div class="card"><b>${esc(u?u.name:"حساب محذوف")}</b><p>${esc(p.text)}</p>
+   <button class="danger" onclick="adminDeletePost('${p.id}')">حذف المنشور</button></div>`;
+ }).join(""):'<p class="empty">لا توجد منشورات.</p>';
 }
-function removeUser(id){
+
+function approveUser(id){
  if(!adminOn)return;
- if(!confirm("هل تريد حذف الحساب نهائياً من هذه النسخة؟"))return;
+ const u=userById(id);if(!u)return;
+ u.status="approved";save();renderAdmin();
+}
+function rejectUser(id){
+ if(!adminOn)return;
+ if(!confirm("هل تريد رفض الطلب وحذف الحساب؟"))return;
+ deleteUser(id,true);
+}
+function suspendUser(id){
+ if(!adminOn)return;
+ const u=userById(id);if(!u)return;
+ u.status="suspended";save();renderAdmin();
+}
+function deleteUser(id,confirmed=false){
+ if(!adminOn)return;
+ if(!confirmed&&!confirm("سيتم حذف الحساب وعلاقاته ومنشوراته وملاحظاته. هل تريد المتابعة؟"))return;
+
  db.users=db.users.filter(u=>u.id!==id);
  db.posts=db.posts.filter(p=>p.userId!==id);
  db.notes=db.notes.filter(n=>n.userId!==id);
+ db.friends=db.friends.filter(f=>f.user1!==id&&f.user2!==id);
+ db.friendRequests=db.friendRequests.filter(r=>r.from!==id&&r.to!==id);
+ db.blocks=db.blocks.filter(b=>b.by!==id&&b.user!==id);
+ if(current&&current.id===id)current=null;
+ save();renderAdmin();
+}
+function adminDeletePost(id){
+ if(!adminOn)return;
+ if(!confirm("هل تريد حذف هذا المنشور؟"))return;
+ db.posts=db.posts.filter(p=>p.id!==id);
  save();renderAdmin();
 }
 
-// المنشورات العامة
-function renderPublic(){
- const box=document.getElementById("publicPosts");
- const list=db.posts.slice(0,5);
- box.innerHTML="";
- if(!list.length){box.textContent="لا توجد منشورات عامة حتى الآن.";return;}
- list.forEach(p=>{
-  const el=document.createElement("div");el.className="card";
-  el.innerHTML=`<b>${esc(p.name)}</b><p>${esc(p.text)}</p>`;
-  box.appendChild(el);
- });
-}
+/* =========================
+   بدء تشغيل الموقع
+========================= */
+
 renderPublic();
+updateNavigation();
+go("home");
+
 </script>
 </body>
 </html>
