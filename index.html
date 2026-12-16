@@ -346,10 +346,15 @@ function prepareWorkspace(){
   const s=profile?.status||profile?.account_status||"pending";
   $("accountStatus").textContent=statusText(s);$("accountStatus").className="badge "+statusClass(s);
   const approved=s==="approved";
-  $("workspaceStatus").textContent=approved?"تم اعتماد حسابك. الأدوات المتاحة تظهر أدناه.":"حسابك غير معتمد بعد. يمكنك متابعة طلب الاعتماد، وستُتاح الأدوات المهنية بعد موافقة الإدارة.";
-  $("lawyerTools").classList.toggle("hidden",!approved||profile?.account_type!=="lawyer");
-  $("agentTools").classList.toggle("hidden",!approved||profile?.account_type!=="agent");
-  $("applicationArea").classList.toggle("hidden",!currentUser||profile?.account_type==="client"||approved);
+  const now=Date.now(),trialEnd=profile?.trial_ends_at?new Date(profile.trial_ends_at).getTime():0,paidEnd=profile?.subscription_until?new Date(profile.subscription_until).getTime():0;
+  const entitled=!!profile?.service_access_enabled&&(trialEnd>now||paidEnd>now),activated=!!profile?.activated_at;
+  $("welcomeActivation").classList.toggle("hidden",!approved||activated);
+  $("welcomeActivation").innerHTML=approved&&!activated?"مرحباً بك في مستشارك. تم اعتماد حسابك والخدمات متوقفة حتى تفعيلها. يرجى مراسلة +967775530799 عبر واتساب أو SMS وإرسال بريدك الإلكتروني.":"";
+  $("workspaceStatus").textContent=!approved?"حسابك قيد مراجعة الإدارة.":!activated?"تم اعتماد الحساب وبانتظار التفعيل.":!entitled?"انتهت التجربة أو الاشتراك؛ الخدمات متوقفة تلقائياً.":"الخدمات مفعلة.";
+  $("lawyerTools").classList.toggle("hidden",!entitled||!["lawyer","judge"].includes(profile?.account_type));
+  $("agentTools").classList.toggle("hidden",!entitled||profile?.account_type!=="agent");
+  $("applicationArea").classList.toggle("hidden",!currentUser||!["lawyer","agent"].includes(profile?.account_type)||approved);
+  $("subscriptionArea").classList.toggle("hidden",!approved||!activated||entitled);
 }
 async function submitApplication(e){
   e.preventDefault();if(!currentUser){openAuth("login");return;}
