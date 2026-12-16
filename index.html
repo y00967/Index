@@ -380,20 +380,64 @@ async function submitProperty(e){
   if(error){showGlobal("تعذر إرسال العقار: "+error.message,"error");return;}
   e.target.reset();showGlobal("تم إرسال العقار للمراجعة. لن يظهر قبل نشره من الإدارة.","success");
 }
+
+let adminUsersCache=[];
 async function loadAdminData(){
-  if(!isAdmin)return;
-  const [u,a,m,p,r]=await Promise.all([
-    sb.from("profiles").select("id,full_name,email,account_type,status,account_status,created_at").order("created_at",{ascending:false}).limit(200),
-    sb.from("lawyer_applications").select("id,user_id,license_number,specialty,city,application_status,created_at").order("created_at",{ascending:false}).limit(100),
-    sb.from("contact_messages").select("id,user_id,subject,message,status,created_at").order("created_at",{ascending:false}).limit(100),
-    sb.from("properties").select("id,status").limit(500),
-    sb.from("articles").select("id,status").limit(500)
-  ]);
-  const users=u.data||[],apps=a.data||[],msgs=m.data||[];
-  $("adminStats").innerHTML=[["الحسابات",users.length],["طلبات المحامين",apps.length],["رسائل التواصل",msgs.length],["العقارات",p.data?.length||0]].map(x=>`<div class="card stat"><span class="muted small">${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
-  $("usersTable").innerHTML=u.error?`<div class="notice error">${esc(u.error.message)}</div>`:users.length?`<table><thead><tr><th>الاسم</th><th>البريد</th><th>النوع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${users.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.account_type)}</td><td><span class="badge ${statusClass(x.status)}">${statusText(x.status)}</span></td><td><button class="btn light" onclick="changeUserStatus('${x.id}','approved')">اعتماد</button> <button class="btn danger" onclick="changeUserStatus('${x.id}','suspended')">إيقاف</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">لا توجد حسابات.</div>';
-  $("applicationsTable").innerHTML=a.error?`<div class="notice error">${esc(a.error.message)}</div>`:apps.length?apps.map(x=>`<div class="list-item"><h4>طلب محاماة — ${esc(x.license_number)}</h4><p class="muted">${esc(x.specialty||"") } • ${esc(x.city||"")} • ${statusText(x.application_status)}</p><div class="row"><button class="btn" onclick="reviewLawyer('${x.id}','${x.user_id}','approved')">اعتماد</button><button class="btn danger" onclick="reviewLawyer('${x.id}','${x.user_id}','rejected')">رفض</button></div></div>`).join(""):'<div class="empty">لا توجد طلبات محاماة.</div>';
-  $("messagesList").innerHTML=m.error?`<div class="notice error">${esc(m.error.message)}</div>`:msgs.length?msgs.map(x=>`<div class="list-item"><h4>${esc(x.subject)}</h4><p>${esc(x.message)}</p><div class="muted small">الحالة: ${esc(x.status)} • ${new Date(x.created_at).toLocaleString("ar")}</div><button class="btn light" onclick="replyMessage('${x.id}')">تحديث الحالة / الرد</button></div>`).join(""):'<div class="empty">لا توجد رسائل.</div>';
+ if(!isAdmin)return;
+ const results=await Promise.all([
+  sb.from("profiles").select("id,full_name,email,account_type,status,account_status,service_access_enabled,trial_ends_at,subscription_until,activated_at,created_at").order("created_at",{ascending:false}).limit(300),
+  sb.from("lawyer_applications").select("id,user_id,license_number,specialty,city,application_status,created_at").order("created_at",{ascending:false}).limit(100),
+  sb.from("contact_messages").select("id,user_id,subject,message,status,created_at").order("created_at",{ascending:false}).limit(100),
+  sb.from("properties").select("id,status").limit(500),
+  sb.from("articles").select("id,status").limit(500),
+  sb.from("contact_access_requests").select("id,requester_id,target_profile_id,target_type,message,status,created_at").order("created_at",{ascending:false}).limit(100),
+  sb.from("subscription_requests").select("id,user_id,service_code,duration_months,amount,currency,payment_method,payment_reference,status,created_at").order("created_at",{ascending:false}).limit(100)
+ ]);
+ const u=results[0],a=results[1],m=results[2],p=results[3],cr=results[5],sr=results[6];
+ adminUsersCache=u.data||[];
+ $("adminStats").innerHTML=[["الحسابات",adminUsersCache.length],["طلبات المحامين",(a.data||[]).length],["رسائل التواصل",(m.data||[]).length],["العقارات",(p.data||[]).length]].map(x=>'<div class="card stat"><span class="muted small">'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ renderAdminUsers();
+ $("applicationsTable").innerHTML=a.error?'<div class="notice error">'+esc(a.error.message)+'</div>':(a.data||[]).map(x=>'<div class="list-item"><h4>طلب محاماة — '+esc(x.license_number)+'</h4><p>'+esc(x.specialty||'')+' • '+esc(x.city||'')+' • '+statusText(x.application_status)+'</p><button class="btn" onclick="reviewLawyer(\''+x.id+'\',\''+x.user_id+'\',\'approved\')">اعتماد</button> <button class="btn danger" onclick="reviewLawyer(\''+x.id+'\',\''+x.user_id+'\',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات.</div>';
+ $("messagesList").innerHTML=m.error?'<div class="notice error">'+esc(m.error.message)+'</div>':(m.data||[]).map(x=>'<div class="list-item"><h4>'+esc(x.subject)+'</h4><p>'+esc(x.message)+'</p><p class="muted small">'+esc(x.status)+'</p><button class="btn light" onclick="replyMessage(\''+x.id+'\')">الرد</button></div>').join("")||'<div class="empty">لا توجد رسائل.</div>';
+ $("contactRequestsList").innerHTML=cr.error?'<div class="notice error">'+esc(cr.error.message)+'</div>':(cr.data||[]).map(x=>'<div class="list-item"><h4>طلب تواصل مع '+(x.target_type==="lawyer"?"محامٍ":"وسيط عقاري")+'</h4><p>'+esc(x.message)+'</p><p class="muted small">'+statusText(x.status)+'</p><button class="btn" onclick="reviewContactRequest(\''+x.id+'\',\'approved\')">موافقة</button> <button class="btn danger" onclick="reviewContactRequest(\''+x.id+'\',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات.</div>';
+ $("subscriptionRequestsList").innerHTML=sr.error?'<div class="notice error">'+esc(sr.error.message)+'</div>':(sr.data||[]).map(x=>'<div class="list-item"><h4>طلب اشتراك: '+esc(x.service_code)+'</h4><p>'+esc(x.payment_method)+' • '+esc(x.payment_reference||'لا يوجد مرجع دفع')+' • '+x.duration_months+' شهر</p><p>'+statusText(x.status)+'</p><button class="btn" onclick="reviewSubscription(\''+x.id+'\',\''+x.user_id+'\','+x.duration_months+',\'approved\')">اعتماد وتفعيل</button> <button class="btn danger" onclick="reviewSubscription(\''+x.id+'\',\''+x.user_id+'\','+x.duration_months+',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات اشتراك.</div>';
+}
+function renderAdminUsers(){
+ const q=($("adminUserSearch")?.value||"").toLowerCase().trim();
+ const rows=adminUsersCache.filter(x=>([x.full_name,x.email,x.account_type,x.status].join(" ").toLowerCase()).includes(q));
+ $("usersTable").innerHTML=rows.length?'<table><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll(\'.admin-user-check\').forEach(x=>x.checked=this.checked)"></th><th>الاسم</th><th>البريد</th><th>النوع</th><th>الحالة</th><th>الخدمات</th><th>إجراء</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><input class="admin-user-check" type="checkbox" value="'+x.id+'"></td><td>'+esc(x.full_name)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.account_type)+'</td><td>'+statusText(x.status)+'</td><td>'+(x.service_access_enabled?'مفعلة':'متوقفة')+'</td><td><button class="btn light" onclick="changeUserStatus(\''+x.id+'\',\'approved\')">اعتماد</button> <button class="btn" onclick="activateAccount(\''+x.id+'\')">تفعيل</button> <button class="btn danger" onclick="deleteAccount(\''+x.id+'\')">حذف</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">لا توجد حسابات مطابقة.</div>';
+}
+function filterAdminUsers(){renderAdminUsers();}
+async function activateAccount(id){
+ if(!isAdmin)return;const u=adminUsersCache.find(x=>x.id===id);if(!u)return;
+ const days=["lawyer","judge"].includes(u.account_type)?60:u.account_type==="agent"?90:0;
+ const now=new Date(),end=new Date(now.getTime()+days*86400000);
+ const {error}=await sb.from("profiles").update({status:"approved",account_status:"approved",service_access_enabled:true,activated_at:now.toISOString(),trial_started_at:days?now.toISOString():null,trial_ends_at:days?end.toISOString():null,updated_at:now.toISOString()}).eq("id",id);
+ if(error){showGlobal("تعذر التفعيل: "+error.message,"error");return;}await loadAdminData();showGlobal("تم تفعيل الحساب"+(days?" وبدء التجربة لمدة "+days+" يوماً.":"."));
+}
+async function deleteAccount(id){if(!isAdmin||!confirm("حذف الحساب نهائياً؟"))return;const {error}=await sb.rpc("admin_delete_account",{target_user_id:id});if(error){showGlobal("تعذر الحذف: "+error.message,"error");return;}await loadAdminData();}
+async function bulkAdmin(action){
+ if(!isAdmin)return;const ids=Array.from(document.querySelectorAll(".admin-user-check:checked")).map(x=>x.value);
+ if(!ids.length){showGlobal("حدد الحسابات أولاً.","warn");return;}
+ if(action==="delete"&&!confirm("حذف الحسابات المحددة نهائياً؟"))return;
+ for(const id of ids){if(action==="approve")await changeUserStatus(id,"approved");else if(action==="activate")await activateAccount(id);else if(action==="delete"){const r=await sb.rpc("admin_delete_account",{target_user_id:id});if(r.error)showGlobal(r.error.message,"error");}}
+ await loadAdminData();
+}
+async function reviewContactRequest(id,status){
+ if(!isAdmin)return;const reply=prompt("ملاحظة الإدارة (اختياري):")||null;
+ const {error}=await sb.from("contact_access_requests").update({status,admin_reply:reply,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+ if(error){showGlobal(error.message,"error");return;}await loadAdminData();
+}
+async function submitSubscription(e){
+ e.preventDefault();if(!currentUser)return;
+ const {error}=await sb.from("subscription_requests").insert({user_id:currentUser.id,service_code:profile.account_type==="agent"?"real_estate":"legal_tools",duration_months:Number($("subscriptionDuration").value),payment_method:$("paymentMethod").value,payment_reference:$("paymentReference").value.trim()||null});
+ if(error){showGlobal("تعذر إرسال الطلب: "+error.message,"error");return;}e.target.reset();showGlobal("تم إرسال طلب الاشتراك للإدارة.","success");
+}
+async function reviewSubscription(id,userId,months,status){
+ if(!isAdmin)return;const {error}=await sb.from("subscription_requests").update({status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+ if(error){showGlobal(error.message,"error");return;}
+ if(status==="approved"){const {data:u}=await sb.from("profiles").select("subscription_until").eq("id",userId).maybeSingle();const base=u?.subscription_until&&new Date(u.subscription_until)>new Date()?new Date(u.subscription_until):new Date();base.setMonth(base.getMonth()+months);const {error:e}=await sb.from("profiles").update({service_access_enabled:true,subscription_until:base.toISOString(),activated_at:new Date().toISOString()}).eq("id",userId);if(e){showGlobal(e.message,"error");return;}}
+ await loadAdminData();
 }
 function adminTab(name,btn){
   document.querySelectorAll(".admin-sub").forEach(x=>x.classList.add("hidden"));
