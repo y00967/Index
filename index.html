@@ -105,7 +105,7 @@
     <div class="grid">
       <div class="card"><h3>📒 المفكرة القانونية</h3><p class="muted">ملاحظات ومواعيد ومهام خاصة بحسابك.</p><button class="btn light" onclick="showMemo()">فتح المفكرة</button></div>
       <div class="card"><h3>📝 محرر المستندات</h3><p class="muted">اكتب مسودة قانونية واحفظها أو اطبعها.</p><button class="btn light" onclick="showEditor()">فتح المحرر</button></div>
-      <div class="card"><h3>📚 مكتبتي</h3><p class="muted">مساحة تنظيمية للروابط والمراجع القانونية.</p><button class="btn light" onclick="showLibrary()">فتح مكتبتي</button></div>
+      <div class="card"><h3>📚 مكتبتي</h3><p class="muted">مساحة تنظيمية للروابط والمراجع القانونية.</p><button class="btn light" onclick="showLibrary()">فتح مكتبتي</button></div><div class="card"><h3>🎙️ أدوات الصوت القانونية</h3><button class="btn light" onclick="showVoiceTool(1)">كتابة الحكم بالصوت</button> <button class="btn light" onclick="showVoiceTool(2)">كتابة محضر جلسة</button></div>
     </div>
     <div id="workspaceTool" style="margin-top:14px"></div>
   </div>
@@ -196,7 +196,7 @@
 const SUPABASE_URL = "https://vcficgzaqothvluxfugp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_eCSo8W0Bg4KlhCv4mlmVyQ_lHqHQHg";
 let sb = null, currentUser = null, profile = null, isAdmin = false, authMode = "login";
-let lawyersCache = [], propertiesCache = [];
+let lawyersCache = [], propertiesCache = [];\nlet voiceRecognition=null,voiceHeld=false,voiceFinalText="";
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -428,7 +428,7 @@ async function replyMessage(id){
   if(error){showGlobal("تعذر حفظ الرد: "+error.message,"error");return;}
   loadAdminData();showGlobal("تم حفظ رد الإدارة وإغلاق الطلب.","success");
 }
-/* مفكرة قانونية محلية مع فصل المفكرة حسب معرف المستخدم في المتصفح الحالي.
+function showVoiceTool(kind){var title=kind===1?"كتابة الحكم بالصوت":"كتابة محضر الجلسة بالصوت";$("workspaceTool").innerHTML="<div class=card><h3>"+title+"</h3><label>عنوان المستند</label><input id=voiceDocTitle value="+JSON.stringify(title)+"><p class=notice>اضغط باستمرار للتحدث، وارفع إصبعك لإيقاف التسجيل.</p><button class=btn onpointerdown=beginVoice(event) onpointerup=endVoice() onpointerleave=endVoice() onpointercancel=endVoice()>اضغط باستمرار للتحدث</button> <button class=btn onclick=endVoice()>إيقاف</button> <button class=btn onclick=printVoiceDoc()>طباعة</button><p id=voiceStatus>جاهز</p><textarea id=voiceText rows=12></textarea></div>";voiceFinalText="";} function beginVoice(e){if(e)e.preventDefault();if(voiceHeld)return;var S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){showGlobal("التعرف الصوتي غير مدعوم في هذا المتصفح.","error");return;}voiceHeld=true;if(!voiceRecognition){voiceRecognition=new S();voiceRecognition.lang="ar-YE";voiceRecognition.continuous=true;voiceRecognition.interimResults=true;voiceRecognition.onresult=function(ev){var interim="";for(var i=ev.resultIndex;i<ev.results.length;i++){var t=ev.results[i][0].transcript;if(ev.results[i].isFinal)voiceFinalText+=t+" ";else interim+=t;}if($("voiceText"))$("voiceText").value=voiceFinalText+interim;};voiceRecognition.onend=function(){if(voiceHeld){try{voiceRecognition.start();}catch(e){}}};}try{voiceRecognition.start();$("voiceStatus").textContent="التسجيل يعمل؛ ارفع إصبعك للإيقاف.";}catch(err){voiceHeld=false;$("voiceStatus").textContent=err.message;}} function endVoice(){voiceHeld=false;try{if(voiceRecognition)voiceRecognition.stop();}catch(e){}} function printVoiceDoc(){var title=$("voiceDocTitle").value,body=$("voiceText").value,w=window.open("","_blank");if(!w){showGlobal("اسمح بالنوافذ المنبثقة للطباعة.","warn");return;}w.document.write("<html lang=ar dir=rtl><meta charset=utf-8><title>"+esc(title)+"</title><style>body{font-family:Tahoma;padding:35px;line-height:2;white-space:pre-wrap}</style><h2>"+esc(title)+"</h2><div>"+esc(body)+"</div></html>");w.document.close();w.print();}\n/* مفكرة قانونية محلية مع فصل المفكرة حسب معرف المستخدم في المتصفح الحالي.
    ليست بديلاً عن التخزين السحابي أو النسخ الاحتياطي. */
 function memoKey(){return "mstchrk_memos_"+(currentUser?.id||"guest");}
 function showMemo(){
