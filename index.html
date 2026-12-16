@@ -196,7 +196,8 @@
 const SUPABASE_URL = "https://vcficgzaqothvluxfugp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_eCSo8W0Bg4KlhCv4mlmVyQ_lHqHQHg";
 let sb = null, currentUser = null, profile = null, isAdmin = false, authMode = "login";
-let lawyersCache = [], propertiesCache = [];\nlet voiceRecognition=null,voiceHeld=false,voiceFinalText="";
+let lawyersCache = [], propertiesCache = [];
+let requestedTargetId=null,requestedTargetType=null;\nlet voiceRecognition=null,voiceHeld=false,voiceFinalText="";
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -334,10 +335,12 @@ async function loadAnnouncements(){
   if(error){$("announcementsList").innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
   $("announcementsList").innerHTML=data?.length?data.map(a=>`<article class="list-item"><span class="badge published">إعلان إداري</span><h3>${esc(a.title)}</h3><div class="feed-post">${esc(a.content)}</div><div class="muted small">${new Date(a.created_at).toLocaleDateString("ar")}</div></article>`).join(""):'<div class="empty">لا توجد إعلانات حالياً.</div>';
 }
-function requestContact(subject){$("contactSubject").value=subject;$("contactKind").value=subject.includes("عقار")?"طلب التواصل بشأن عقار":"طلب التواصل مع محامٍ";go("contact");}
+function requestContact(subject,targetId=null,targetType=null){requestedTargetId=targetId;requestedTargetType=targetType;$("contactSubject").value=subject;$("contactKind").value=targetType==="agent"?"طلب التواصل بشأن عقار":"طلب التواصل مع محامٍ";go("contact");}
 async function sendContact(e){
   e.preventDefault();if(!ready()){showGlobal("اربط Supabase أولاً حتى يتم إرسال الرسالة.","warn");return;}
-  const payload={user_id:currentUser?.id||null,subject:$("contactSubject").value.trim(),message:"نوع الطلب: "+$("contactKind").value+"\n\n"+$("contactMessage").value.trim(),status:"open"};
+  if(!currentUser){showGlobal("سجّل الدخول أولاً لإرسال طلب التواصل.","warn");return;}
+  if(requestedTargetId&&requestedTargetType){const {error}=await sb.from("contact_access_requests").insert({requester_id:currentUser.id,target_profile_id:requestedTargetId,target_type:requestedTargetType,message:$("contactMessage").value.trim(),status:"pending"});if(error){showGlobal("تعذر إرسال الطلب: "+error.message,"error");return;}requestedTargetId=null;requestedTargetType=null;e.target.reset();showGlobal("أُرسل طلبك إلى الإدارة، ولن يفتح التواصل إلا بعد الموافقة.","success");return;}
+  const payload={user_id:currentUser.id,subject:$("contactSubject").value.trim(),message:"نوع الطلب: "+$("contactKind").value+"\n\n"+$("contactMessage").value.trim(),status:"open"};
   const {error}=await sb.from("contact_messages").insert(payload);
   if(error){showGlobal("تعذر إرسال الرسالة: "+error.message,"error");return;}
   e.target.reset();showGlobal("تم إرسال طلبك إلى الإدارة.","success");
