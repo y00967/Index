@@ -100,7 +100,7 @@
 
 <section class="panel" id="panel-workspace">
   <div class="section-head"><h2>مساحتي</h2><span id="accountStatus" class="badge pending">قيد المراجعة</span></div>
-  <div id="workspaceStatus" class="notice warn">تظهر الأدوات المهنية بعد اعتماد الحساب من الإدارة.</div>
+  <div id="workspaceStatus" class="notice warn">تظهر الأدوات المهنية بعد اعتماد الحساب من الإدارة.</div><div id="welcomeActivation" class="notice hidden"></div><div id="subscriptionArea" class="card hidden"><h3>الاشتراك وتجديد الخدمات</h3><form id="subscriptionForm" onsubmit="submitSubscription(event)"><label>مدة الاشتراك</label><select id="subscriptionDuration"><option value="1">شهر</option><option value="3">3 أشهر</option><option value="6">6 أشهر</option><option value="12">سنة</option></select><label>طريقة الدفع</label><select id="paymentMethod"><option>تحويل بنكي</option><option>حوالة محلية</option><option>إيداع نقدي</option></select><label>مرجع الدفع</label><input id="paymentReference"><button class="btn">إرسال طلب الاشتراك</button></form></div>
   <div id="lawyerTools" class="hidden">
     <div class="grid">
       <div class="card"><h3>📒 المفكرة القانونية</h3><p class="muted">ملاحظات ومواعيد ومهام خاصة بحسابك.</p><button class="btn light" onclick="showMemo()">فتح المفكرة</button></div>
