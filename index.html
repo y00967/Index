@@ -314,14 +314,14 @@ async function loadLawyers(){
 function filterLawyers(){
   const q=($("lawyerSearch")?.value||"").toLowerCase(),sp=$("lawyerSpecialty")?.value||"";
   const rows=lawyersCache.filter(x=>(x.full_name||"").toLowerCase().includes(q));
-  $("lawyersList").innerHTML=rows.length?rows.map(x=>`<article class="card"><h3>${esc(x.full_name)}</h3><p class="muted">محامٍ معتمد ${x.city?"• "+esc(x.city):""}</p><span class="badge approved">معتمد</span><div style="margin-top:12px"><button class="btn light" onclick="requestContact('طلب التواصل مع المحامي: ${esc(x.full_name)}')">طلب تواصل عبر الإدارة</button></div></article>`).join(""):'<div class="empty">لا توجد نتائج مطابقة حالياً.</div>';
+  $("lawyersList").innerHTML=rows.length?rows.map(x=>`<article class="card"><h3>${esc(x.full_name)}</h3><p class="muted">محامٍ معتمد ${x.city?"• "+esc(x.city):""}</p><span class="badge approved">معتمد</span><div style="margin-top:12px"><button class="btn light" onclick="requestContact('طلب التواصل مع المحامي: ${esc(x.full_name)}','${x.id}','lawyer')">طلب تواصل عبر الإدارة</button></div></article>`).join(""):'<div class="empty">لا توجد نتائج مطابقة حالياً.</div>';
 }
 async function loadProperties(){
   if(!ready()){$("propertiesList").innerHTML='<div class="empty">اربط Supabase لعرض العقارات.</div>';return;}
-  const {data,error}=await sb.from("properties").select("id,title,description,property_type,transaction_type,city,price,status,created_at").eq("status","published").order("created_at",{ascending:false});
+  const {data,error}=await sb.from("properties").select("id,title,description,property_type,transaction_type,city,price,status,created_at,agent:real_estate_agents(user_id)").eq("status","published").order("created_at",{ascending:false});
   if(error){$("propertiesList").innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
   propertiesCache=data||[];
-  $("propertiesList").innerHTML=propertiesCache.length?propertiesCache.map(p=>`<article class="card"><span class="badge published">منشور</span><h3 style="margin-top:9px">${esc(p.title)}</h3><p class="muted">${esc(p.city||"")} • ${esc(p.property_type||"عقار")} • ${p.transaction_type==="rent"?"إيجار":"بيع"}</p><p>${esc(p.description||"لا يوجد وصف.")}</p><strong>${p.price?Number(p.price).toLocaleString("ar")+" ر.ي":"السعر عند التواصل"}</strong><div style="margin-top:12px"><button class="btn" onclick="requestContact('طلب التواصل بشأن العقار: ${esc(p.title)}')">طلب تواصل عبر الإدارة</button></div></article>`).join(""):'<div class="empty">لا توجد عقارات منشورة حالياً.</div>';
+  $("propertiesList").innerHTML=propertiesCache.length?propertiesCache.map(p=>`<article class="card"><span class="badge published">منشور</span><h3 style="margin-top:9px">${esc(p.title)}</h3><p class="muted">${esc(p.city||"")} • ${esc(p.property_type||"عقار")} • ${p.transaction_type==="rent"?"إيجار":"بيع"}</p><p>${esc(p.description||"لا يوجد وصف.")}</p><strong>${p.price?Number(p.price).toLocaleString("ar")+" ر.ي":"السعر عند التواصل"}</strong><div style="margin-top:12px"><button class="btn" onclick="requestContact('طلب التواصل بشأن العقار: ${esc(p.title)}','${p.agent?.user_id||""}','agent')">طلب تواصل عبر الإدارة</button></div></article>`).join(""):'<div class="empty">لا توجد عقارات منشورة حالياً.</div>';
 }
 async function loadArticles(){
   if(!ready()){$("feedList").innerHTML='<div class="empty">اربط Supabase لعرض المنشورات.</div>';return;}
