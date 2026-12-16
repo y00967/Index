@@ -140,10 +140,10 @@
     <button class="tab active" onclick="adminTab('users',this)">الحسابات</button>
     <button class="tab" onclick="adminTab('applications',this)">طلبات الاعتماد</button>
     <button class="tab" onclick="adminTab('content',this)">نشر المحتوى</button>
-    <button class="tab" onclick="adminTab('messages',this)">رسائل التواصل</button>
+    <button class="tab" onclick="adminTab('messages',this)">رسائل التواصل</button><button class="tab" onclick="adminTab('requests',this)">طلبات التواصل</button><button class="tab" onclick="adminTab('subscriptions',this)">الاشتراكات</button>
   </div>
   <div id="admin-users" class="admin-sub">
-    <div class="section-head"><h3>إدارة الحسابات</h3></div><div id="usersTable" class="table-wrap"></div>
+    <div class="section-head"><h3>إدارة الحسابات</h3></div><div class="field"><label>البحث عن حساب</label><input id="adminUserSearch" placeholder="الاسم أو البريد أو نوع الحساب" oninput="filterAdminUsers()"></div><div class="row"><button class="btn light" onclick="bulkAdmin('approve')">اعتماد المحدد</button><button class="btn light" onclick="bulkAdmin('activate')">تفعيل المحدد</button><button class="btn danger" onclick="bulkAdmin('delete')">حذف المحدد</button></div><div id="usersTable" class="table-wrap"></div>
   </div>
   <div id="admin-applications" class="admin-sub hidden">
     <div class="section-head"><h3>طلبات المحامين والوسطاء</h3></div><div id="applicationsTable" class="list"></div>
@@ -162,7 +162,7 @@
       </form></div>
     </div>
   </div>
-  <div id="admin-messages" class="admin-sub hidden"><div class="section-head"><h3>رسائل المستخدمين</h3></div><div id="messagesList" class="list"></div></div>
+  <div id="admin-messages" class="admin-sub hidden"><div class="section-head"><h3>رسائل المستخدمين</h3></div><div id="messagesList" class="list"></div></div><div id="admin-requests" class="admin-sub hidden"><h3>طلبات السماح بالتواصل</h3><div id="contactRequestsList" class="list"></div></div><div id="admin-subscriptions" class="admin-sub hidden"><h3>طلبات الاشتراك والتجديد</h3><div id="subscriptionRequestsList" class="list"></div></div>
 </section>
 </main>
 
