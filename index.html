@@ -394,7 +394,7 @@ async function loadAdminData(){
   sb.from("properties").select("id,status").limit(500),
   sb.from("articles").select("id,status").limit(500),
   sb.from("contact_access_requests").select("id,requester_id,target_profile_id,target_type,message,status,created_at").order("created_at",{ascending:false}).limit(100),
-  sb.from("subscription_requests").select("id,user_id,service_code,duration_months,amount,currency,payment_method,payment_reference,status,created_at").order("created_at",{ascending:false}).limit(100)
+  sb.from("subscription_requests").select("id,user_id,service_key,duration_months,amount,currency,payment_method,payment_reference,status,created_at").order("created_at",{ascending:false}).limit(100)
  ]);
  const u=results[0],a=results[1],m=results[2],p=results[3],cr=results[5],sr=results[6];
  adminUsersCache=u.data||[];
@@ -403,7 +403,7 @@ async function loadAdminData(){
  $("applicationsTable").innerHTML=a.error?'<div class="notice error">'+esc(a.error.message)+'</div>':(a.data||[]).map(x=>'<div class="list-item"><h4>طلب محاماة — '+esc(x.license_number)+'</h4><p>'+esc(x.specialty||'')+' • '+esc(x.city||'')+' • '+statusText(x.application_status)+'</p><button class="btn" onclick="reviewLawyer(\''+x.id+'\',\''+x.user_id+'\',\'approved\')">اعتماد</button> <button class="btn danger" onclick="reviewLawyer(\''+x.id+'\',\''+x.user_id+'\',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات.</div>';
  $("messagesList").innerHTML=m.error?'<div class="notice error">'+esc(m.error.message)+'</div>':(m.data||[]).map(x=>'<div class="list-item"><h4>'+esc(x.subject)+'</h4><p>'+esc(x.message)+'</p><p class="muted small">'+esc(x.status)+'</p><button class="btn light" onclick="replyMessage(\''+x.id+'\')">الرد</button></div>').join("")||'<div class="empty">لا توجد رسائل.</div>';
  $("contactRequestsList").innerHTML=cr.error?'<div class="notice error">'+esc(cr.error.message)+'</div>':(cr.data||[]).map(x=>'<div class="list-item"><h4>طلب تواصل مع '+(x.target_type==="lawyer"?"محامٍ":"وسيط عقاري")+'</h4><p>'+esc(x.message)+'</p><p class="muted small">'+statusText(x.status)+'</p><button class="btn" onclick="reviewContactRequest(\''+x.id+'\',\'approved\')">موافقة</button> <button class="btn danger" onclick="reviewContactRequest(\''+x.id+'\',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات.</div>';
- $("subscriptionRequestsList").innerHTML=sr.error?'<div class="notice error">'+esc(sr.error.message)+'</div>':(sr.data||[]).map(x=>'<div class="list-item"><h4>طلب اشتراك: '+esc(x.service_code)+'</h4><p>'+esc(x.payment_method)+' • '+esc(x.payment_reference||'لا يوجد مرجع دفع')+' • '+x.duration_months+' شهر</p><p>'+statusText(x.status)+'</p><button class="btn" onclick="reviewSubscription(\''+x.id+'\',\''+x.user_id+'\','+x.duration_months+',\'approved\')">اعتماد وتفعيل</button> <button class="btn danger" onclick="reviewSubscription(\''+x.id+'\',\''+x.user_id+'\','+x.duration_months+',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات اشتراك.</div>';
+ $("subscriptionRequestsList").innerHTML=sr.error?'<div class="notice error">'+esc(sr.error.message)+'</div>':(sr.data||[]).map(x=>'<div class="list-item"><h4>طلب اشتراك: '+esc(x.service_key)+'</h4><p>'+esc(x.payment_method)+' • '+esc(x.payment_reference||'لا يوجد مرجع دفع')+' • '+x.duration_months+' شهر</p><p>'+statusText(x.status)+'</p><button class="btn" onclick="reviewSubscription(\''+x.id+'\',\''+x.user_id+'\','+x.duration_months+',\'approved\')">اعتماد وتفعيل</button> <button class="btn danger" onclick="reviewSubscription(\''+x.id+'\',\''+x.user_id+'\','+x.duration_months+',\'rejected\')">رفض</button></div>').join("")||'<div class="empty">لا توجد طلبات اشتراك.</div>';
 }
 function renderAdminUsers(){
  const q=($("adminUserSearch")?.value||"").toLowerCase().trim();
@@ -433,7 +433,7 @@ async function reviewContactRequest(id,status){
 }
 async function submitSubscription(e){
  e.preventDefault();if(!currentUser)return;
- const {error}=await sb.from("subscription_requests").insert({user_id:currentUser.id,service_code:profile.account_type==="agent"?"real_estate":"legal_tools",duration_months:Number($("subscriptionDuration").value),payment_method:$("paymentMethod").value,payment_reference:$("paymentReference").value.trim()||null});
+ const {error}=await sb.from("subscription_requests").insert({user_id:currentUser.id,service_key:profile.account_type==="agent"?"real_estate_services":"legal_tools",duration_months:Number($("subscriptionDuration").value),payment_method:$("paymentMethod").value,payment_reference:$("paymentReference").value.trim()||""});
  if(error){showGlobal("تعذر إرسال الطلب: "+error.message,"error");return;}e.target.reset();showGlobal("تم إرسال طلب الاشتراك للإدارة.","success");
 }
 async function reviewSubscription(id,userId,months,status){
